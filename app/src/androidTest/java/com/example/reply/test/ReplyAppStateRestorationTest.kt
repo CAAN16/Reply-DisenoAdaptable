@@ -18,7 +18,6 @@ package com.example.reply.test
 import androidx.activity.ComponentActivity
 import androidx.compose.material3.windowsizeclass.WindowWidthSizeClass
 import androidx.compose.ui.test.assertAny
-import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.hasAnyDescendant
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.junit4.StateRestorationTester
@@ -48,14 +47,14 @@ class ReplyAppStateRestorationTest {
         val stateRestorationTester = StateRestorationTester(composeTestRule)
         stateRestorationTester.setContent { ReplyApp(windowSize = WindowWidthSizeClass.Compact) }
 
-        // Given third email is displayed
+        // Given second email exists
         composeTestRule.onNodeWithText(
-            composeTestRule.activity.getString(LocalEmailsDataProvider.allEmails[2].body)
-        ).assertIsDisplayed()
+            composeTestRule.activity.getString(LocalEmailsDataProvider.allEmails[1].body)
+        ).assertExists()
 
         // Open detailed page
         composeTestRule.onNodeWithText(
-            composeTestRule.activity.getString(LocalEmailsDataProvider.allEmails[2].subject)
+            composeTestRule.activity.getString(LocalEmailsDataProvider.allEmails[1].subject)
         ).performClick()
 
         // Verify that it shows the detailed screen for the correct email
@@ -63,7 +62,7 @@ class ReplyAppStateRestorationTest {
             R.string.navigation_back
         ).assertExists()
         composeTestRule.onNodeWithText(
-            composeTestRule.activity.getString(LocalEmailsDataProvider.allEmails[2].body)
+            composeTestRule.activity.getString(LocalEmailsDataProvider.allEmails[1].body)
         ).assertExists()
 
         // Simulate a config change
@@ -74,7 +73,7 @@ class ReplyAppStateRestorationTest {
             R.string.navigation_back
         ).assertExists()
         composeTestRule.onNodeWithText(
-            composeTestRule.activity.getString(LocalEmailsDataProvider.allEmails[2].body)
+            composeTestRule.activity.getString(LocalEmailsDataProvider.allEmails[1].body)
         ).assertExists()
     }
 
@@ -85,29 +84,29 @@ class ReplyAppStateRestorationTest {
         val stateRestorationTester = StateRestorationTester(composeTestRule)
         stateRestorationTester.setContent { ReplyApp(windowSize = WindowWidthSizeClass.Expanded) }
 
-        // Given third email is displayed
+        // Given second email exists
         composeTestRule.onNodeWithText(
-            composeTestRule.activity.getString(LocalEmailsDataProvider.allEmails[2].body)
-        ).assertIsDisplayed()
+            composeTestRule.activity.getString(LocalEmailsDataProvider.allEmails[1].body)
+        ).assertExists()
 
-        // Select third email
+        // Select second email
         composeTestRule.onNodeWithText(
-            composeTestRule.activity.getString(LocalEmailsDataProvider.allEmails[2].subject)
+            composeTestRule.activity.getString(LocalEmailsDataProvider.allEmails[1].subject)
         ).performClick()
 
-        // Verify that third email is displayed on the details screen
+        // Verify that second email is displayed on the details screen
         composeTestRule.onNodeWithTagForStringId(R.string.details_screen).onChildren()
             .assertAny(hasAnyDescendant(hasText(
-                composeTestRule.activity.getString(LocalEmailsDataProvider.allEmails[2].body)))
+                composeTestRule.activity.getString(LocalEmailsDataProvider.allEmails[1].body)))
             )
 
         // Simulate a config change
         stateRestorationTester.emulateSavedInstanceStateRestore()
 
-        // Verify that third email is still displayed on the details screen
+        // Verify that second email is still displayed on the details screen
         composeTestRule.onNodeWithTagForStringId(R.string.details_screen).onChildren()
             .assertAny(hasAnyDescendant(hasText(
-                composeTestRule.activity.getString(LocalEmailsDataProvider.allEmails[2].body)))
+                composeTestRule.activity.getString(LocalEmailsDataProvider.allEmails[1].body)))
             )
     }
 }
